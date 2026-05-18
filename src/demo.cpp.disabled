@@ -1,0 +1,58 @@
+#include <Arduino.h>
+
+#define FWD   8
+#define REV   9
+#define LEFT  12
+#define RIGHT 11
+
+void setup() {
+  pinMode(FWD, OUTPUT);
+  pinMode(REV, OUTPUT);
+  pinMode(RIGHT, OUTPUT);
+  pinMode(LEFT, OUTPUT);
+
+  // LOW is stopped
+  digitalWrite(FWD, LOW);
+  digitalWrite(REV, LOW);
+  digitalWrite(RIGHT, LOW);
+  digitalWrite(LEFT, LOW);
+
+  Serial.begin(9600);
+  delay(1000);
+}
+
+void loop() {
+  // forward
+  Serial.println("Forward");
+  digitalWrite(FWD, HIGH);
+  delay(1000);
+
+  // stop
+  Serial.println("Stop");
+  digitalWrite(FWD, LOW);
+  delay(5000);
+
+  // reverse
+  Serial.println("Reverse");
+  digitalWrite(REV, HIGH);
+  delay(1000);
+
+  // stop
+  Serial.println("Stop");
+  digitalWrite(REV, LOW);
+  delay(5000);
+
+  // turn right
+  Serial.println("Turn Right");
+  digitalWrite(RIGHT, HIGH);
+  delay(500);
+  digitalWrite(RIGHT, LOW);
+  delay(5000);
+
+  //turn left
+  Serial.println("Turn Left");
+  digitalWrite(LEFT, HIGH);
+  delay(500);
+  digitalWrite(LEFT, LOW);
+  delay(5000);
+}
